@@ -566,13 +566,111 @@ function nation_builders_default( $key ) {
 }
 
 /**
+ * Per-render content overrides.
+ *
+ * An Elementor widget fills this in before it renders a section and empties
+ * it afterwards, so a section placed on a page can say something different
+ * from the same section on the front page without either needing its own
+ * copy of the template. Empty everywhere else, in which case every lookup
+ * falls through to the Customizer exactly as before.
+ *
+ * @return array Reference to the override store.
+ */
+function &nation_builders_overrides() {
+	static $overrides = array();
+
+	return $overrides;
+}
+
+/**
+ * Replace the override store, returning what was there.
+ *
+ * Callers keep the return value and hand it back afterwards, so nested
+ * renders cannot leak values into one another.
+ *
+ * @param array $values New overrides. Blank values are dropped, so clearing
+ *                      a field in the widget falls back to the Customizer.
+ * @return array The previous overrides.
+ */
+function nation_builders_set_overrides( $values ) {
+	$store    = &nation_builders_overrides();
+	$previous = $store;
+
+	$store = is_array( $values )
+		? array_filter(
+			$values,
+			static function ( $value ) {
+				return '' !== $value && null !== $value;
+			}
+		)
+		: array();
+
+	return $previous;
+}
+
+/**
  * A theme mod, falling back to the source site's copy.
  *
  * @param string $key Theme mod key, without the nb_ prefix.
  * @return string
  */
 function nation_builders_text( $key ) {
+	$overrides = &nation_builders_overrides();
+
+	if ( isset( $overrides[ $key ] ) ) {
+		return (string) $overrides[ $key ];
+	}
+
 	$value = get_theme_mod( 'nb_' . $key, nation_builders_default( $key ) );
 
 	return ( '' === $value || null === $value ) ? nation_builders_default( $key ) : $value;
+}
+
+/**
+ * How many items a list section should show, or 0 for all of them.
+ *
+ * Only ever set by an Elementor widget; the front page always shows the lot.
+ *
+ * @param string $section Section slug, e.g. 'services'.
+ * @return int
+ */
+function nation_builders_limit( $section ) {
+	$overrides = &nation_builders_overrides();
+	$key       = $section . '_limit';
+
+	return isset( $overrides[ $key ] ) ? max( 0, (int) $overrides[ $key ] ) : 0;
+}
+
+/**
+ * WP_Query arguments honouring that limit.
+ *
+ * @param string $section Section slug.
+ * @return array
+ */
+function nation_builders_limit_args( $section ) {
+	$limit = nation_builders_limit( $section );
+
+	return $limit ? array( 'numberposts' => $limit ) : array();
+}
+
+/**
+ * An HTML id for a section, used once per page.
+ *
+ * The anchor navigation depends on these ids, but a section dropped twice on
+ * one page would otherwise repeat one, which is invalid and sends every link
+ * to whichever came first. The first use gets the id; later ones get none.
+ *
+ * @param string $id Desired id.
+ * @return string An id attribute, or '' when the id is already spoken for.
+ */
+function nation_builders_section_id( $id ) {
+	static $used = array();
+
+	if ( isset( $used[ $id ] ) ) {
+		return '';
+	}
+
+	$used[ $id ] = true;
+
+	return ' id="' . esc_attr( $id ) . '"';
 }

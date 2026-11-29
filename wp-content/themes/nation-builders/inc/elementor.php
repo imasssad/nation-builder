@@ -134,3 +134,281 @@ add_action(
 		$manager->register_all_core_location();
 	}
 );
+
+/* ------------------------------------------------------------------ *
+ * The site's sections, offered as widgets
+ * ------------------------------------------------------------------ */
+
+/**
+ * The sections available in the Elementor panel.
+ *
+ * slug      the template part, so a widget and the front page always draw
+ *           the same markup
+ * label     what the panel calls it
+ * icon      an Elementor panel icon
+ * fields    Customizer keys exposed as controls; their labels and input
+ *           types come from the Customizer schema
+ * images    Customizer image keys exposed as media controls
+ * lists     the post type this section lists, if any, which adds a
+ *           "how many to show" control
+ *
+ * @return array<string,array<string,mixed>>
+ */
+function nation_builders_elementor_sections() {
+	return array(
+		'hero'            => array(
+			'label'  => __( 'Hero', 'nation-builders' ),
+			'icon'   => 'eicon-slides',
+			'fields' => array( 'hero_eyebrow', 'hero_heading', 'hero_slogan', 'hero_slogan_accent', 'hero_intro', 'hero_main_caption_eyebrow', 'hero_main_caption', 'hero_lab_label', 'hero_people_label', 'hero_link_one_text', 'hero_link_one_url', 'hero_link_two_text', 'hero_link_two_url' ),
+			'images' => array( 'hero_main_image', 'hero_lab_image', 'hero_people_image' ),
+		),
+		'strip'           => array(
+			'label'  => __( 'Credential strip', 'nation-builders' ),
+			'icon'   => 'eicon-menu-bar',
+			'fields' => array( 'strip_one', 'strip_two', 'strip_three' ),
+		),
+		'mission'         => array(
+			'label'  => __( 'Our community', 'nation-builders' ),
+			'icon'   => 'eicon-info-box',
+			'fields' => array( 'mission_eyebrow', 'mission_heading', 'mission_heading_accent', 'mission_sub', 'mission_body', 'mission_figure_caption', 'team_eyebrow', 'team_heading', 'team_description', 'principles_heading', 'principle_one_title', 'principle_one_body', 'principle_two_title', 'principle_two_body', 'principle_three_title', 'principle_three_body' ),
+			'images' => array( 'mission_image' ),
+		),
+		'fieldwork'       => array(
+			'label'  => __( 'Our training (photo grid)', 'nation-builders' ),
+			'icon'   => 'eicon-gallery-grid',
+			'fields' => array( 'fieldwork_eyebrow', 'fieldwork_heading', 'fieldwork_sub', 'fieldwork_cta_text', 'fieldwork_cta_url' ),
+			'lists'  => 'nb_photo',
+			'menu'   => __( 'Photo Cards', 'nation-builders' ),
+		),
+		'services'        => array(
+			'label'  => __( 'Services grid', 'nation-builders' ),
+			'icon'   => 'eicon-posts-grid',
+			'fields' => array( 'services_eyebrow', 'services_heading', 'services_sub', 'services_fine' ),
+			'lists'  => 'nb_service',
+			'menu'   => __( 'Services', 'nation-builders' ),
+		),
+		'sectors'         => array(
+			'label'  => __( 'Residential & commercial', 'nation-builders' ),
+			'icon'   => 'eicon-columns',
+			'fields' => array( 'sectors_heading', 'sector_one_title', 'sector_one_body', 'sector_two_title', 'sector_two_body' ),
+		),
+		'apprenticeships' => array(
+			'label'  => __( 'Apprenticeship pathways', 'nation-builders' ),
+			'icon'   => 'eicon-steps',
+			'fields' => array( 'apprentice_eyebrow', 'apprentice_heading', 'apprentice_sub', 'stage_one', 'stage_two', 'stage_three', 'stage_four', 'apprentice_fine', 'apprentice_cta_one', 'apprentice_cta_two' ),
+			'lists'  => 'nb_pathway',
+			'menu'   => __( 'Pathways', 'nation-builders' ),
+		),
+		'technology'      => array(
+			'label'  => __( 'Technology', 'nation-builders' ),
+			'icon'   => 'eicon-video-camera',
+			'fields' => array( 'technology_eyebrow', 'technology_heading', 'technology_sub' ),
+			'lists'  => 'nb_photo',
+			'menu'   => __( 'Photo Cards', 'nation-builders' ),
+		),
+		'quality'         => array(
+			'label'  => __( 'How we work', 'nation-builders' ),
+			'icon'   => 'eicon-check-circle',
+			'fields' => array( 'quality_eyebrow', 'quality_heading', 'quality_sub', 'quality_one_title', 'quality_one_body', 'quality_two_title', 'quality_two_body', 'quality_three_title', 'quality_three_body', 'quality_four_title', 'quality_four_body' ),
+		),
+		'faq'             => array(
+			'label'  => __( 'Project questions', 'nation-builders' ),
+			'icon'   => 'eicon-help-o',
+			'fields' => array( 'faq_eyebrow', 'faq_heading' ),
+			'lists'  => 'nb_faq',
+			'menu'   => __( 'FAQs', 'nation-builders' ),
+		),
+		'contact'         => array(
+			'label'  => __( 'Contact & inquiry form', 'nation-builders' ),
+			'icon'   => 'eicon-form-horizontal',
+			'fields' => array( 'contact_eyebrow', 'contact_heading', 'contact_sub', 'contact_note' ),
+		),
+	);
+}
+
+/** A panel category of the theme's own. */
+add_action(
+	'elementor/elements/categories_registered',
+	function ( $manager ) {
+		$manager->add_category(
+			'nation-builders',
+			array(
+				'title' => __( 'Nation Builders', 'nation-builders' ),
+				'icon'  => 'eicon-parallax',
+			)
+		);
+	}
+);
+
+/** Register one widget per section. */
+add_action(
+	'elementor/widgets/register',
+	function ( $widgets_manager ) {
+		require_once get_template_directory() . '/inc/elementor/class-section-widget.php';
+
+		foreach ( nation_builders_elementor_sections() as $slug => $spec ) {
+			$widgets_manager->register(
+				new Nation_Builders_Section_Widget(
+					array(),
+					array(
+						'nb_slug'       => $slug,
+						'nb_label'      => $spec['label'],
+						'nb_icon'       => $spec['icon'],
+						'nb_fields'     => isset( $spec['fields'] ) ? $spec['fields'] : array(),
+						'nb_images'     => isset( $spec['images'] ) ? $spec['images'] : array(),
+						'nb_lists'      => isset( $spec['lists'] ) ? $spec['lists'] : '',
+						'nb_lists_menu' => isset( $spec['menu'] ) ? $spec['menu'] : '',
+					)
+				)
+			);
+		}
+	}
+);
+
+/** A small sheet that keeps the bands full-bleed and dresses Elementor's own widgets. */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( ! nation_builders_elementor_active() ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'nation-builders-elementor',
+			get_template_directory_uri() . '/assets/css/elementor.css',
+			array( 'nation-builders' ),
+			NATION_BUILDERS_VERSION
+		);
+	},
+	20
+);
+
+/**
+ * Write the theme's palette and type into Elementor's active kit, so anything
+ * built alongside the sections matches them.
+ *
+ * Runs once. Whatever the owner changes afterwards in Site Settings is theirs
+ * and is never overwritten.
+ */
+add_action(
+	'elementor/init',
+	function () {
+		if ( get_option( 'nation_builders_kit_seeded' ) ) {
+			return;
+		}
+
+		/*
+		 * Writing to the kit is a privileged save: Elementor runs its own
+		 * capability check inside update_settings() and throws when it
+		 * fails. On the front end nobody is logged in, so it always fails —
+		 * and an uncaught throw there takes the whole site down with a 500.
+		 * Only attempt it from wp-admin, for a user who may, and catch
+		 * anything that still goes wrong. A palette is a nicety; it is never
+		 * worth an error page.
+		 */
+		if ( ! is_admin() || wp_doing_ajax() || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		if ( ! class_exists( '\Elementor\Plugin' ) ) {
+			return;
+		}
+
+		$plugin = \Elementor\Plugin::$instance;
+
+		if ( empty( $plugin->kits_manager ) ) {
+			return;
+		}
+
+		$kit = $plugin->kits_manager->get_active_kit();
+
+		if ( ! $kit || ! method_exists( $kit, 'update_settings' ) ) {
+			return;
+		}
+
+		try {
+			$kit->update_settings(
+			array(
+				'system_colors'     => array(
+					array(
+						'_id'   => 'primary',
+						'title' => __( 'Navy', 'nation-builders' ),
+						'color' => '#101e2b',
+					),
+					array(
+						'_id'   => 'secondary',
+						'title' => __( 'Ink', 'nation-builders' ),
+						'color' => '#132334',
+					),
+					array(
+						'_id'   => 'text',
+						'title' => __( 'Muted', 'nation-builders' ),
+						'color' => '#52616e',
+					),
+					array(
+						'_id'   => 'accent',
+						'title' => __( 'Amber', 'nation-builders' ),
+						'color' => '#ffab42',
+					),
+				),
+				'custom_colors'     => array(
+					array(
+						'_id'   => 'nbpaper',
+						'title' => __( 'Paper', 'nation-builders' ),
+						'color' => '#f7f6f2',
+					),
+					array(
+						'_id'   => 'nbdeep',
+						'title' => __( 'Deep', 'nation-builders' ),
+						'color' => '#0a1520',
+					),
+					array(
+						'_id'   => 'nbline',
+						'title' => __( 'Border', 'nation-builders' ),
+						'color' => '#dce0df',
+					),
+				),
+				'system_typography' => array(
+					array(
+						'_id'                    => 'primary',
+						'title'                  => __( 'Headline', 'nation-builders' ),
+						'typography_typography'  => 'custom',
+						'typography_font_family' => 'Inter',
+						'typography_font_weight' => '800',
+					),
+					array(
+						'_id'                    => 'secondary',
+						'title'                  => __( 'Subheading', 'nation-builders' ),
+						'typography_typography'  => 'custom',
+						'typography_font_family' => 'Inter',
+						'typography_font_weight' => '700',
+					),
+					array(
+						'_id'                    => 'text',
+						'title'                  => __( 'Body', 'nation-builders' ),
+						'typography_typography'  => 'custom',
+						'typography_font_family' => 'Inter',
+						'typography_font_weight' => '400',
+					),
+					array(
+						'_id'                    => 'accent',
+						'title'                  => __( 'Body emphasis', 'nation-builders' ),
+						'typography_typography'  => 'custom',
+						'typography_font_family' => 'Inter',
+						'typography_font_weight' => '600',
+					),
+				),
+			)
+			);
+		} catch ( \Throwable $e ) {
+			// Elementor refused the write. Leave its defaults alone and do
+			// not try again on every admin page load.
+			update_option( 'nation_builders_kit_seeded', 1 );
+
+			return;
+		}
+
+		update_option( 'nation_builders_kit_seeded', 1 );
+	},
+	20
+);

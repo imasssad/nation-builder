@@ -184,14 +184,18 @@ function nation_builders_photo_card( $photo ) {
  * The Photo Card posts belonging to one section.
  *
  * @param string $section 'fieldwork' or 'technology'.
+ * @param array  $args    Extra WP_Query arguments.
  * @return WP_Post[]
  */
-function nation_builders_photos_for( $section ) {
+function nation_builders_photos_for( $section, $args = array() ) {
 	return nation_builders_get_items(
 		'nb_photo',
-		array(
-			'meta_key'   => '_nb_section', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-			'meta_value' => $section,      // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+		array_merge(
+			array(
+				'meta_key'   => '_nb_section', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value' => $section,      // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			),
+			$args
 		)
 	);
 }
@@ -203,6 +207,12 @@ function nation_builders_photos_for( $section ) {
  * @return int
  */
 function nation_builders_image_id( $key ) {
+	$overrides = &nation_builders_overrides();
+
+	if ( isset( $overrides[ $key ] ) ) {
+		return (int) $overrides[ $key ];
+	}
+
 	return (int) get_theme_mod( 'nb_' . $key, 0 );
 }
 

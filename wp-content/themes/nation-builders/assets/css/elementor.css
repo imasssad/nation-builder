@@ -1,0 +1,64 @@
+/*
+ * Loaded only when Elementor is active.
+ *
+ * Two jobs. First, stop Elementor's own layout fighting the theme's sections,
+ * which are full-bleed bands that bring their own padding. Second, make
+ * Elementor's stock widgets look like the rest of the site, so a page built in
+ * the builder sits beside the front page without jarring.
+ */
+
+/* ---- the theme's sections, placed as widgets ------------------------- */
+
+/* A section is a full-width band. Elementor's wrapper must not pad it or
+   constrain its width, or the band stops reaching the edges of the screen. */
+.elementor-widget.nb-section-widget{width:100%}
+.elementor-widget.nb-section-widget > .elementor-widget-container{margin:0;padding:0}
+
+/* Elementor columns add their own gutter; the bands already have one. */
+.nb-section-widget .section,
+.nb-section-widget .hero,
+.nb-section-widget .strip,
+.nb-section-widget .sectors,
+.nb-section-widget .footer{margin-left:0;margin-right:0}
+
+/* Keep the band from being clipped while the editor is open. */
+.elementor-editor-active .nb-section-widget{overflow:visible}
+
+/* The label shown on each section inside the builder, never on the site. */
+.nb-edit-badge{
+  position:absolute;z-index:5;top:8px;left:8px;
+  background:var(--navy);color:#fff;border:1px solid var(--orange);
+  font:700 11px/1 Inter,Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  padding:7px 10px;border-radius:4px;pointer-events:none;opacity:.92
+}
+.elementor-editor-active .nb-section-widget{position:relative}
+
+/* ---- Elementor's own widgets, wearing the site's clothes ------------- */
+
+.elementor-widget-heading .elementor-heading-title{
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  letter-spacing:-.035em;line-height:1.08;color:var(--ink)
+}
+.elementor-widget-text-editor,
+.elementor-widget-theme-post-content{
+  font-family:Inter,Arial,Helvetica,sans-serif;color:var(--muted);line-height:1.55
+}
+.elementor-widget-text-editor a,
+.elementor-widget-theme-post-content a{color:var(--ink);text-decoration:underline}
+
+.elementor-widget-button .elementor-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:Inter,Arial,Helvetica,sans-serif;font-weight:800;
+  border-radius:6px;background:var(--orange);color:var(--navy);
+  border:1px solid var(--orange2);text-decoration:none
+}
+.elementor-widget-button .elementor-button:hover{background:var(--orange2)}
+
+.elementor-widget-icon-list .elementor-icon-list-text{
+  font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink)
+}
+.elementor-widget-divider{--divider-color:var(--line)}
+
+/* A builder page sits between the site header and footer; give it the
+   page background rather than Elementor's white. */
+.nb-builder-page{background:var(--paper)}

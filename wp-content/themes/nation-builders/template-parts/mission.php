@@ -8,7 +8,7 @@
 $nb_figure   = nation_builders_image_id( 'mission_image' );
 $nb_position = (string) get_theme_mod( 'nb_mission_image_position', 'center 58%' );
 ?>
-<section class="section mission community-mission" id="mission">
+<section class="section mission community-mission"<?php echo nation_builders_section_id( 'mission' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 	<div class="wrap">
 		<div>
 			<p class="eyebrow"><?php nation_builders_the_text( 'mission_eyebrow' ); ?></p>

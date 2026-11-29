@@ -320,6 +320,36 @@ function nation_builders_customizer_schema() {
 }
 
 /**
+ * The label and type of one Customizer field, by key.
+ *
+ * The Elementor widgets read this so their controls carry the same wording
+ * and the same kind of input as the Customizer, instead of a second list
+ * that would drift from it.
+ *
+ * @param string $key Field key without the nb_ prefix.
+ * @return array{label:string,type:string,help:string}|null
+ */
+function nation_builders_field_spec( $key ) {
+	static $index = null;
+
+	if ( null === $index ) {
+		$index = array();
+
+		foreach ( nation_builders_customizer_schema() as $section ) {
+			foreach ( $section['fields'] as $field_key => $field ) {
+				$index[ $field_key ] = array(
+					'label' => $field['label'],
+					'type'  => isset( $field['type'] ) ? $field['type'] : 'text',
+					'help'  => isset( $field['help'] ) ? $field['help'] : '',
+				);
+			}
+		}
+	}
+
+	return isset( $index[ $key ] ) ? $index[ $key ] : null;
+}
+
+/**
  * Register the panel, sections, settings and controls.
  *
  * @param WP_Customize_Manager $wp_customize Customizer manager.

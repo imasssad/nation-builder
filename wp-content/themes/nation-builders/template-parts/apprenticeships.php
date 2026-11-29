@@ -5,10 +5,10 @@
  * @package NationBuilders
  */
 
-$nb_pathways = nation_builders_get_items( 'nb_pathway' );
+$nb_pathways = nation_builders_get_items( 'nb_pathway', nation_builders_limit_args( 'apprenticeships' ) );
 $nb_stages   = array( 'stage_one', 'stage_two', 'stage_three', 'stage_four' );
 ?>
-<section class="section" id="apprenticeships">
+<section class="section"<?php echo nation_builders_section_id( 'apprenticeships' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 	<div class="wrap">
 		<p class="eyebrow"><?php nation_builders_the_text( 'apprentice_eyebrow' ); ?></p>
 		<h2><?php nation_builders_the_text( 'apprentice_heading' ); ?></h2>

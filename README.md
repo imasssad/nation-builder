@@ -24,9 +24,13 @@ wp-content/themes/nation-builders/
 │   ├── setup-content.php     one-time first-run setup on activation
 │   ├── inquiry-form.php      the three-mode form + Contact Form 7 integration
 │   ├── schema.php            Electrician + FAQPage JSON-LD, meta tags
+│   ├── elementor.php         builder support; each section as a widget
+│   ├── elementor/            the section widget class
+│   ├── front-page-guard.php  catches a builder emptying the front page
 │   ├── nav-walker.php        menus rendered as the design's bare anchors
 │   ├── template-tags.php     helpers
 │   └── icons.php             the design's SVG icon set
+├── page-templates/       one-page site, and full width for builders
 ├── template-parts/       one file per section of the page
 ├── assets/js/            nav, lightbox, inquiry mode switching
 ├── assets/images/        the design's 11 photographs, imported on activation

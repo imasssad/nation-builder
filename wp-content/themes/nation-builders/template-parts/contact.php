@@ -7,7 +7,7 @@
 
 $nb_headings = nation_builders_inquiry_headings();
 ?>
-<section class="section contact dark" id="contact">
+<section class="section contact dark"<?php echo nation_builders_section_id( 'contact' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 	<div class="wrap">
 		<div>
 			<p class="eyebrow"><?php nation_builders_the_text( 'contact_eyebrow' ); ?></p>

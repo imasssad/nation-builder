@@ -5,9 +5,9 @@
  * @package NationBuilders
  */
 
-$nb_photos = nation_builders_photos_for( 'fieldwork' );
+$nb_photos = nation_builders_photos_for( 'fieldwork', nation_builders_limit_args( 'fieldwork' ) );
 ?>
-<section class="section fieldwork" id="fieldwork">
+<section class="section fieldwork"<?php echo nation_builders_section_id( 'fieldwork' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 	<div class="wrap">
 		<div class="sectionhead">
 			<div>

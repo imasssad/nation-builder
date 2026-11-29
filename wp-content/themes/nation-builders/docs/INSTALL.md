@@ -140,9 +140,38 @@ The theme does not need Elementor, but co-operates with it:
   builders)*, which gives a builder the whole width inside the site's header
   and footer.
 
-What the theme does **not** do is expose its sections as Elementor widgets, so
-the hero, service grid and the rest cannot currently be dragged around in the
-builder. They are edited through the Customizer and the post types instead.
+- **Every section is an Elementor widget.** Open the builder and the panel has
+  a **Nation Builders** category holding all eleven: Hero, Credential strip,
+  Our community, Our training, Services grid, Residential & commercial,
+  Apprenticeship pathways, Technology, How we work, Project questions and
+  Contact. Each one draws the very same template part the front page uses, so
+  a section can never drift between the two.
+- **The theme's palette and type are written into Elementor's Site Settings**
+  the first time an administrator opens wp-admin, so anything you build
+  alongside the sections matches. Whatever you change afterwards is yours and
+  is never overwritten.
+
+### Editing a section placed as a widget
+
+Each widget's fields start empty and the panel shows the site-wide wording as
+placeholder text. Type into a field and it changes **that placement only**;
+clear it again and the section falls back to the Customizer value. So the same
+Services grid can carry one heading on the front page and another on a landing
+page without either needing its own template.
+
+Sections that show a list — services, photo cards, pathways, questions — also
+get a **How many to show** box. Leave it empty for all of them. The entries
+themselves stay in their admin menus, so they remain the one source of truth
+wherever they appear.
+
+Two things worth knowing:
+
+- Dropping the same section twice on one page is supported, but only the first
+  keeps its anchor id, so the navigation still has one place to scroll to.
+  The contact section is the exception: its form uses fixed ids, so place it
+  once per page.
+- Widgets are only for pages you build in the builder. The front page draws
+  its sections directly and needs no Elementor at all.
 
 ## Keeping the site out of search while you build
 

@@ -5,9 +5,9 @@
  * @package NationBuilders
  */
 
-$nb_services = nation_builders_get_items( 'nb_service' );
+$nb_services = nation_builders_get_items( 'nb_service', nation_builders_limit_args( 'services' ) );
 ?>
-<section class="section" id="services">
+<section class="section"<?php echo nation_builders_section_id( 'services' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 	<div class="wrap">
 		<div class="sectionhead">
 			<div>
