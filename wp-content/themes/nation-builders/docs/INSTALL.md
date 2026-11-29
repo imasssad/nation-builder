@@ -1,0 +1,130 @@
+# Nation Builders — installation
+
+A WordPress theme converted from the single-file `Nation_Builders_SEO_Mobile.html`
+design. The front page reproduces that design; the content behind it is editable
+in wp-admin.
+
+## Requirements
+
+- WordPress 6.0 or newer (built and verified against 7.1)
+- PHP 7.4 or newer (verified on 8.3)
+- Contact Form 7, for a contact form that actually delivers (see below)
+
+## Install
+
+1. Copy `wp-content/themes/nation-builders/` into the site's `wp-content/themes/`
+   directory, or zip that folder and upload it under **Appearance → Themes → Add New**.
+2. Activate it.
+3. Load any wp-admin page once. On that first load the theme sets the site up:
+   - imports the design's eleven photographs into the media library, with their
+     alternative text;
+   - creates 16 **Services**, 11 **Photo Cards**, 2 **Pathways** and 7 **FAQs**;
+   - creates a `Home` page and sets it as the static front page;
+   - creates a **Header navigation** menu with the design's five links and
+     assigns it.
+
+   This runs once. Re-activating the theme will not duplicate anything, and it
+   never overwrites content that already exists.
+4. Open **Appearance → Nation Builders** to see what is set up and what is not.
+
+## Connecting the contact form
+
+Out of the box the contact section shows the original design's placeholder form:
+it builds a summary the visitor can copy or download, and **sends nothing**. That
+is what the source site did. To make it deliver:
+
+1. Install and activate **Contact Form 7**.
+2. Go to **Appearance → Nation Builders**. It generates the exact form template
+   for this site, with the service list taken from the Service posts.
+3. **Contact → Add New**. Replace the Form tab with the generated template, and
+   the Mail tab's message body with the generated mail template. Set the Mail
+   tab's additional header to `Reply-To: [email]`.
+4. Copy the form's shortcode into **Customizer → Nation Builders content →
+   Contact → Form shortcode**.
+
+The contact section then renders that form, and the three-mode behaviour
+(quote / apprenticeship / partnership) keeps working: the theme's script finds
+the plugin's fields by id and reshapes them.
+
+Regenerate the Form tab from that screen after adding, removing or renaming a
+Service or a Pathway — Contact Form 7 keeps whatever was last pasted into it.
+
+Two details in the generated template matter, so keep them if you edit it:
+
+- `[textarea details 40x2 …]` — Contact Form 7 defaults to ten rows, which makes
+  the field three times too tall for this layout.
+- the `id:` options (`inquiry-type`, `details`, `inquiry-mode`) and the
+  `location-title` / `type-title` / `detail-title` spans — the mode switching
+  targets those.
+
+If your Contact Form 7 version has no `[hidden]` tag, drop that line; the email
+then reports the chosen option without naming the inquiry type.
+
+WPForms or another plugin also works: give its fields the same ids and paste its
+shortcode into the same Customizer field.
+
+Form delivery depends on the site being able to send email. If messages do not
+arrive, install an SMTP plugin.
+
+## Where the content lives
+
+| On the page | Edited in |
+| --- | --- |
+| Service grid (16 cards) | **Services** — excerpt is the summary, plus icon, tag and bullet list |
+| Training and technology photo grids | **Photo Cards** — featured image, excerpt, section, focal point |
+| Apprenticeship pathways | **Pathways** — track label, intro, bullet list, progression |
+| Project questions | **FAQs** — title is the question, content is the answer |
+| Headings, intros, hero and mission photographs, fine print, footer | **Customizer → Nation Builders content** |
+| Header and footer links | **Appearance → Menus** |
+| Front page title and description, schema.org data | **Customizer → Nation Builders content → Search engines** |
+
+Ordering within each post type follows the **Order** field under Page Attributes.
+
+Photograph alternative text comes from the media library, not from the Photo
+Card, so edit it on the attachment.
+
+## Notes
+
+- **Structured data.** The theme publishes `Electrician` schema (built from the
+  Service posts) and `FAQPage` schema (built from the FAQs). The original page
+  had the former hand-written and no FAQ schema. The theme also outputs the
+  Open Graph, Twitter and robots tags the source had. All of this stands aside
+  automatically when Yoast, Rank Math, All in One SEO, SEOPress or The SEO
+  Framework is active, so there is never a duplicate set.
+- **Business details.** `Customizer → Search engines` has optional telephone,
+  street and postal code fields. They are left out of the structured data while
+  empty — fill them in once the real details are confirmed.
+- **Copy to revisit before launch.** The design is a concept, and several lines
+  say so. They are now editable content rather than hard-coded text:
+  - the apprenticeship fine print ("These are proposed pathways…")
+  - the contact note ("…(proposed). Project availability … subject to confirmation.")
+  - the footer ("Website concept • Confirm operating details before public launch.")
+  - the last FAQ answer, which states that the inquiry form prepares a summary
+    rather than sending it. **Edit that one after connecting Contact Form 7**,
+    because it will no longer be true.
+- **Fonts.** The design asks for Inter and falls back to Arial/Helvetica. The
+  source loaded no webfont, and neither does the theme, so rendering matches.
+  To use the real Inter, enqueue it and the stylesheet will pick it up.
+- **Images.** The eleven photographs were WebP in the source and stay WebP. The
+  theme keeps `image/webp` in the allowed upload types in case the host has not
+  enabled it. WordPress serves responsive variants, which the source could not;
+  the mission figure carries an explicit `sizes` attribute because its crop
+  needs about twice as many source pixels as its box is wide.
+- **Blog.** The site is one page, but `index.php`, `singular.php`, `404.php` and
+  `comments.php` are included and styled, so posts and pages render in the
+  site's design if any are added.
+
+## Verification
+
+The converted front page was rendered in WordPress and compared with the source
+document at 1440px and 390px:
+
+- every section has identical top offset and height at both widths;
+- 12 of 13 sections are 100.00% pixel-identical at 1440px; the mission figure
+  differs by 97 pixels out of 1.5 million, from serving a responsive variant;
+- the markup matches element for element (33 `h3`, 78 `li`, 16 `img`, 25
+  `article`, 11 `section`, same ids and classes);
+- mode switching, service preselection, the `?service=` deep link, the photo
+  lightbox and the mobile menu all behave as in the source;
+- no JavaScript errors, and no PHP notices on the front page or on any admin
+  screen with `WP_DEBUG` on.
