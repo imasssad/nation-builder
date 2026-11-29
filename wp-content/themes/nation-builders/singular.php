@@ -12,7 +12,7 @@ if ( nation_builders_do_location( 'single' ) ) {
 	return;
 }
 
-if ( nation_builders_built_with_elementor() ) :
+if ( nation_builders_elementor_has_content() ) :
 	?>
 	<main id="home" class="nb-builder-page">
 		<?php

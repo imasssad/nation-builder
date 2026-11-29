@@ -25,10 +25,16 @@ require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/schema.php';
 require_once get_template_directory() . '/inc/elementor.php';
 
+/*
+ * Loaded on the front end too, not only in wp-admin: besides the admin
+ * notice, it holds the check for whether a page builder has taken the front
+ * page over, which the front end needs in order to take it back.
+ */
+require_once get_template_directory() . '/inc/front-page-guard.php';
+
 if ( is_admin() ) {
 	require_once get_template_directory() . '/inc/meta-boxes.php';
 	require_once get_template_directory() . '/inc/admin-page.php';
-	require_once get_template_directory() . '/inc/front-page-guard.php';
 	require_once get_template_directory() . '/inc/setup-content.php';
 }
 

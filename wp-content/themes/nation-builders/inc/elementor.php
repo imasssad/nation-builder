@@ -60,6 +60,67 @@ function nation_builders_built_with_elementor( $post_id = null ) {
 }
 
 /**
+ * Whether a page has actual Elementor content, not merely the flag.
+ *
+ * is_built_with_elementor() only reads _elementor_edit_mode, which is set the
+ * first time a page is opened in the builder and never cleared. A page opened
+ * once and left empty therefore reports true, and deferring to it would draw
+ * nothing at all. This checks there is something to draw.
+ *
+ * @param int|null $post_id Post to check; the current post by default.
+ * @return bool
+ */
+function nation_builders_elementor_has_content( $post_id = null ) {
+	$post_id = $post_id ? $post_id : get_the_ID();
+
+	if ( ! $post_id || ! nation_builders_built_with_elementor( $post_id ) ) {
+		return false;
+	}
+
+	$data = get_post_meta( $post_id, '_elementor_data', true );
+
+	if ( is_string( $data ) ) {
+		$data = json_decode( $data, true );
+	}
+
+	if ( ! is_array( $data ) || ! $data ) {
+		return false;
+	}
+
+	// A section holding an empty column is still "data", and a page left in
+	// that state draws nothing at all. Only a widget somewhere in the tree
+	// counts as something to show.
+	return nation_builders_elementor_tree_has_widget( $data );
+}
+
+/**
+ * Whether an Elementor element tree contains any widget.
+ *
+ * @param array $elements Elements, as stored in _elementor_data.
+ * @return bool
+ */
+function nation_builders_elementor_tree_has_widget( $elements ) {
+	foreach ( (array) $elements as $element ) {
+		if ( ! is_array( $element ) ) {
+			continue;
+		}
+
+		$type = isset( $element['elType'] ) ? $element['elType'] : '';
+
+		if ( 'widget' === $type || ! empty( $element['widgetType'] ) ) {
+			return true;
+		}
+
+		if ( ! empty( $element['elements'] )
+			&& nation_builders_elementor_tree_has_widget( $element['elements'] ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
  * Whether Elementor's editor or its preview frame is loading this page now.
  *
  * Read from the request on purpose: Elementor's own preview and editor
@@ -109,7 +170,10 @@ function nation_builders_front_page_is_owner_built() {
 		return false;
 	}
 
-	return nation_builders_built_with_elementor( $front_id )
+	// Deferring needs real content behind it. The editor is the exception:
+	// it must be able to open an empty page, or there is nowhere to drop a
+	// first widget.
+	return nation_builders_elementor_has_content( $front_id )
 		|| nation_builders_elementor_editing( $front_id );
 }
 
@@ -412,3 +476,49 @@ add_action(
 	},
 	20
 );
+
+/**
+ * Take the front page back when a builder has emptied it.
+ *
+ * Elementor replaces the theme's template through template_include whenever
+ * a page carries one of its page templates, and it does so after WordPress
+ * has already chosen front-page.php. If that page then holds no widgets, the
+ * visitor gets a header, a gap and a footer — a blank home page, which is
+ * never what anyone intended.
+ *
+ * In exactly that case, and only then, the theme takes its template back. The
+ * admin notice still explains what happened and offers to put the page on the
+ * default template for good, so this is a safety net rather than a cure.
+ *
+ * Deliberately skipped while the Elementor editor is open: the editor has to
+ * be able to work on an empty page, or there is nowhere to drop a widget.
+ *
+ * @param string $template Template chosen so far.
+ * @return string
+ */
+function nation_builders_reclaim_front_page( $template ) {
+	if ( is_admin() || ! is_front_page() ) {
+		return $template;
+	}
+
+	if ( nation_builders_elementor_editing() ) {
+		return $template;
+	}
+
+	$front_id = (int) get_option( 'page_on_front' );
+
+	if ( ! $front_id || nation_builders_elementor_has_content( $front_id ) ) {
+		return $template;
+	}
+
+	// Only when a builder really has taken the template over.
+	if ( ! function_exists( 'nation_builders_blocking_front_template' )
+		|| '' === nation_builders_blocking_front_template() ) {
+		return $template;
+	}
+
+	$own = locate_template( 'front-page.php' );
+
+	return $own ? $own : $template;
+}
+add_filter( 'template_include', 'nation_builders_reclaim_front_page', 999 );

@@ -77,9 +77,16 @@ WordPress has already chosen `front-page.php`. The visitor is served the
 header, the builder's content — empty, because the design is not an Elementor
 layout — and the footer.
 
-This only happens when the page has a builder *template* but no builder
-*content*. If you genuinely build the front page in Elementor, the theme steps
-aside and shows your page instead; that is supported and raises no warning.
+Since 1.4.0 the theme takes the front page back by itself in that case, so a
+blank home page should not survive an upgrade. The notice still appears,
+because the page is better off on the default template permanently.
+
+Note that "no builder content" includes a page holding only empty sections and
+columns — a very common leftover, and one that looks like content to
+Elementor. The theme looks for an actual widget before standing aside.
+
+If you genuinely build the front page in Elementor, the theme steps aside and
+shows your page; that is supported and raises no warning.
 
 The theme detects this and shows a notice in wp-admin with a button that puts
 the page back on the default template. **Appearance → Nation Builders** reports
