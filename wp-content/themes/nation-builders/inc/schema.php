@@ -227,7 +227,6 @@ function nation_builders_print_meta_tags() {
 	$description = nation_builders_meta_description();
 
 	echo '<meta name="theme-color" content="#101e2b" />' . "\n";
-	echo '<meta name="robots" content="index, follow, max-image-preview:large" />' . "\n";
 
 	if ( $description ) {
 		printf( '<meta name="description" content="%s" />' . "\n", esc_attr( $description ) );
@@ -256,6 +255,39 @@ function nation_builders_print_meta_tags() {
 	}
 }
 add_action( 'wp_head', 'nation_builders_print_meta_tags', 5 );
+
+/**
+ * Whether the owner has asked for the site to be kept out of search.
+ *
+ * This is WordPress's own switch, Settings -> Reading -> "Discourage search
+ * engines from indexing this site". The theme adds no setting of its own.
+ *
+ * @return bool
+ */
+function nation_builders_hidden_from_search() {
+	return '0' === (string) get_option( 'blog_public' );
+}
+
+/**
+ * Send X-Robots-Tag while the site is hidden from search.
+ *
+ * WordPress prints a robots meta tag, which covers the HTML pages. It sends
+ * no header, so nothing covers what is not a page: the photographs, the
+ * feeds, the REST responses. This covers those too.
+ *
+ * Files served straight off disk never reach PHP, so a complete block also
+ * needs a server rule. That matters least here because the photographs are
+ * the only large static assets.
+ */
+function nation_builders_robots_header() {
+	if ( ! nation_builders_hidden_from_search() || headers_sent() ) {
+		return;
+	}
+
+	header( 'X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex', true );
+}
+add_action( 'send_headers', 'nation_builders_robots_header' );
+add_action( 'rest_api_init', 'nation_builders_robots_header' );
 
 /**
  * The meta description for the current view.

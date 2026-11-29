@@ -7,7 +7,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NATION_BUILDERS_VERSION', '1.0.0' );
+/*
+ * Read the version from the stylesheet header rather than repeating it here.
+ * It is the cache-buster on style.css and the scripts, so a copy that drifts
+ * from the header means an updated theme ships stale CSS to every browser
+ * that already has the old file.
+ */
+define( 'NATION_BUILDERS_VERSION', wp_get_theme( get_template() )->get( 'Version' ) ?: '1.0.0' );
 
 require_once get_template_directory() . '/inc/icons.php';
 require_once get_template_directory() . '/inc/content-defaults.php';
@@ -17,6 +23,7 @@ require_once get_template_directory() . '/inc/nav-walker.php';
 require_once get_template_directory() . '/inc/inquiry-form.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/schema.php';
+require_once get_template_directory() . '/inc/elementor.php';
 
 if ( is_admin() ) {
 	require_once get_template_directory() . '/inc/meta-boxes.php';
@@ -145,6 +152,24 @@ function nation_builders_noscript_styles() {
 	<?php
 }
 add_action( 'wp_head', 'nation_builders_noscript_styles', 30 );
+
+/**
+ * A favicon and touch icon, so the tab is never the WordPress default.
+ *
+ * Skipped the moment the owner sets their own under Settings -> General ->
+ * Site Icon, which also produces the other sizes WordPress wants.
+ */
+function nation_builders_head_icons() {
+	if ( has_site_icon() ) {
+		return;
+	}
+
+	$path = get_template_directory_uri() . '/assets/favicon';
+
+	printf( '<link rel="icon" href="%s/favicon.svg" type="image/svg+xml" />' . "\n", esc_url( $path ) );
+	printf( '<link rel="apple-touch-icon" href="%s/apple-touch-icon.png" />' . "\n", esc_url( $path ) );
+}
+add_action( 'wp_head', 'nation_builders_head_icons', 4 );
 
 /**
  * Add the admin-bar class so the sticky header can clear the bar.

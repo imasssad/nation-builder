@@ -77,6 +77,10 @@ WordPress has already chosen `front-page.php`. The visitor is served the
 header, the builder's content — empty, because the design is not an Elementor
 layout — and the footer.
 
+This only happens when the page has a builder *template* but no builder
+*content*. If you genuinely build the front page in Elementor, the theme steps
+aside and shows your page instead; that is supported and raises no warning.
+
 The theme detects this and shows a notice in wp-admin with a button that puts
 the page back on the default template. **Appearance → Nation Builders** reports
 the same thing under *Front page template*.
@@ -121,6 +125,33 @@ Ordering within each post type follows the **Order** field under Page Attributes
 
 Photograph alternative text comes from the media library, not from the Photo
 Card, so edit it on the attachment.
+
+## Working with Elementor
+
+The theme does not need Elementor, but co-operates with it:
+
+- **Theme Builder locations** are registered, so Elementor **Pro** can replace
+  the header, footer, single or archive. Without Pro this does nothing.
+- **A front page you build in Elementor wins.** The theme renders your page
+  rather than its own sections, and the Elementor editor can open an empty
+  front page to start building on.
+- **Two page templates** ship with the theme: *Nation Builders one-page site*,
+  which draws the full design on any page, and *Full width (for page
+  builders)*, which gives a builder the whole width inside the site's header
+  and footer.
+
+What the theme does **not** do is expose its sections as Elementor widgets, so
+the hero, service grid and the rest cannot currently be dragged around in the
+builder. They are edited through the Customizer and the post types instead.
+
+## Keeping the site out of search while you build
+
+Use WordPress's own switch, **Settings → Reading → "Discourage search engines
+from indexing this site"**. The theme adds no second setting, and respects
+that one: it sends an `X-Robots-Tag` header as well as the meta tag, so
+photographs, feeds and REST responses are covered too, not just the pages.
+
+Turn it off when the site goes live.
 
 ## Notes
 

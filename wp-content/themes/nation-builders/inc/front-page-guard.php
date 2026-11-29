@@ -40,6 +40,15 @@ function nation_builders_blocking_front_template() {
 		return '';
 	}
 
+	// A builder template on a page that really was built in the builder is
+	// the owner's choice, and front-page.php defers to it. Only the empty
+	// case — a builder template with no builder content behind it — leaves a
+	// hole in the page, and only that is worth complaining about.
+	if ( function_exists( 'nation_builders_built_with_elementor' )
+		&& nation_builders_built_with_elementor( $front_id ) ) {
+		return '';
+	}
+
 	return $template;
 }
 

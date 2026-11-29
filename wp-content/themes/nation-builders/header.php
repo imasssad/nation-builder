@@ -17,6 +17,7 @@
 <?php wp_body_open(); ?>
 <a class="skip-link screen-reader-text" href="#home"><?php esc_html_e( 'Skip to content', 'nation-builders' ); ?></a>
 
+<?php if ( ! nation_builders_do_location( 'header' ) ) : ?>
 <header>
 	<div class="wrap nav">
 		<?php nation_builders_brand(); ?>
@@ -24,3 +25,4 @@
 		<?php nation_builders_header_nav(); ?>
 	</div>
 </header>
+<?php endif; ?>

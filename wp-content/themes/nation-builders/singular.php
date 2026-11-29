@@ -7,6 +7,26 @@
 
 get_header();
 
+if ( nation_builders_do_location( 'single' ) ) {
+	get_footer();
+	return;
+}
+
+if ( nation_builders_built_with_elementor() ) :
+	?>
+	<main id="home" class="nb-builder-page">
+		<?php
+		while ( have_posts() ) :
+			the_post();
+			the_content();
+		endwhile;
+		?>
+	</main>
+	<?php
+	get_footer();
+	return;
+endif;
+
 while ( have_posts() ) :
 	the_post();
 	?>

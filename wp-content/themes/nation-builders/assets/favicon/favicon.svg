@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Nation Builders">
+  <rect x="1" y="1" width="46" height="46" rx="6" fill="#ffab42"/>
+  <path d="M10 36V12h6l14 16V12h7v24h-6L17 20v16z" fill="#101e2b"/>
+  <path d="M25 7l-7 14h6l-3 12 10-16h-6l4-10z" fill="#fff" stroke="#ffab42" stroke-width="1"/>
+</svg>

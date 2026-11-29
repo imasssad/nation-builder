@@ -9,6 +9,11 @@
  */
 
 get_header();
+
+if ( nation_builders_do_location( 'archive' ) ) {
+	get_footer();
+	return;
+}
 ?>
 <main id="home">
 	<div class="page-hero">
