@@ -66,6 +66,45 @@ shortcode into the same Customizer field.
 Form delivery depends on the site being able to send email. If messages do not
 arrive, install an SMTP plugin.
 
+## Troubleshooting
+
+### The page shows only the header and footer, with nothing in between
+
+A page builder is replacing the theme's front page. Elementor does this: when a
+page is assigned **Elementor Canvas** or **Elementor Full Width**, Elementor
+swaps the theme's template out through the `template_include` filter, after
+WordPress has already chosen `front-page.php`. The visitor is served the
+header, the builder's content — empty, because the design is not an Elementor
+layout — and the footer.
+
+The theme detects this and shows a notice in wp-admin with a button that puts
+the page back on the default template. **Appearance → Nation Builders** reports
+the same thing under *Front page template*.
+
+To fix it by hand, either:
+
+- edit the page set as the homepage and set **Page Attributes → Template** to
+  **Default template**; or
+- set it to **Nation Builders one-page site**, the theme's own template. Use
+  this one if you want the design on a page that is not the homepage, or if
+  something keeps resetting the default.
+
+Then check **Settings → Reading** points *Your homepage displays* at the right
+page.
+
+### Nothing was created when I activated the theme
+
+The first-run setup skips anything that already exists, so on a site that
+already had a static front page it will not touch that setting. Check
+**Appearance → Nation Builders**: it lists how many Services, Photo Cards,
+Pathways and FAQs exist. If the counts are zero, visit any wp-admin page once —
+the setup runs on the next admin page load after activation.
+
+### The contact form sends nothing
+
+That is the built-in placeholder until Contact Form 7 is connected. See
+*Connecting the contact form* above.
+
 ## Where the content lives
 
 | On the page | Edited in |

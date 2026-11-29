@@ -43,6 +43,12 @@ function nation_builders_render_admin_page() {
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Nation Builders setup', 'nation-builders' ); ?></h1>
 
+		<?php if ( isset( $_GET['nb_fixed'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+			<div class="notice notice-success is-dismissible"><p>
+				<?php esc_html_e( 'The front page is back on the default template. Open the site to check it.', 'nation-builders' ); ?>
+			</p></div>
+		<?php endif; ?>
+
 		<h2><?php esc_html_e( 'Status', 'nation-builders' ); ?></h2>
 		<table class="widefat striped" style="max-width:860px">
 			<tbody>
@@ -64,6 +70,27 @@ function nation_builders_render_admin_page() {
 								esc_url( admin_url( 'options-reading.php' ) ),
 								esc_html__( 'Settings → Reading', 'nation-builders' )
 							);
+						}
+						?>
+					</td>
+				</tr>
+				<tr>
+					<td><?php esc_html_e( 'Front page template', 'nation-builders' ); ?></td>
+					<td>
+						<?php
+						$blocking = nation_builders_blocking_front_template();
+
+						if ( '' === $blocking ) {
+							esc_html_e( 'Default — the theme renders the one-page design.', 'nation-builders' );
+						} else {
+							echo '<strong style="color:#b32d2e">';
+							printf(
+								/* translators: %s: page template slug. */
+								esc_html__( 'Blocked by %s', 'nation-builders' ),
+								'<code>' . esc_html( $blocking ) . '</code>'
+							);
+							echo '</strong><br />';
+							esc_html_e( 'A page builder template is replacing the theme\'s front page, so only the header and footer are shown. Use the notice at the top of this screen to switch it to the default template, or assign the "Nation Builders one-page site" template to the page.', 'nation-builders' );
 						}
 						?>
 					</td>

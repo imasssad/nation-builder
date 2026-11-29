@@ -21,6 +21,7 @@ require_once get_template_directory() . '/inc/schema.php';
 if ( is_admin() ) {
 	require_once get_template_directory() . '/inc/meta-boxes.php';
 	require_once get_template_directory() . '/inc/admin-page.php';
+	require_once get_template_directory() . '/inc/front-page-guard.php';
 	require_once get_template_directory() . '/inc/setup-content.php';
 }
 

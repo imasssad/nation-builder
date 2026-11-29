@@ -219,6 +219,33 @@ function nation_builders_brand() {
 }
 
 /**
+ * Render the one-page site: every section, in the source document's order.
+ *
+ * Shared by front-page.php and the "Nation Builders one-page site" page
+ * template, so the design can be attached to a page other than the front one.
+ */
+function nation_builders_render_sections() {
+	?>
+	<main id="home">
+		<?php
+		get_template_part( 'template-parts/hero' );
+		get_template_part( 'template-parts/strip' );
+		get_template_part( 'template-parts/mission' );
+		get_template_part( 'template-parts/fieldwork' );
+		get_template_part( 'template-parts/services' );
+		get_template_part( 'template-parts/sectors' );
+		get_template_part( 'template-parts/apprenticeships' );
+		get_template_part( 'template-parts/technology' );
+		get_template_part( 'template-parts/quality' );
+		get_template_part( 'template-parts/faq' );
+		get_template_part( 'template-parts/contact' );
+		?>
+	</main>
+	<?php
+	get_template_part( 'template-parts/photo-dialog' );
+}
+
+/**
  * The service names, used for the quote form's options and the schema.
  *
  * @return string[]
