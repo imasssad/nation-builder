@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @return string
  */
-function nation_builders_blocking_front_template() {
+function nation_builders_front_page_builder_template() {
 	if ( 'page' !== get_option( 'show_on_front' ) ) {
 		return '';
 	}
@@ -39,6 +39,27 @@ function nation_builders_blocking_front_template() {
 	if ( '' === $template || 'default' === $template || 0 === strpos( $template, 'page-templates/' ) ) {
 		return '';
 	}
+
+	return $template;
+}
+
+/**
+ * The page template blocking the front page, or '' when nothing is wrong.
+ *
+ * Unlike nation_builders_front_page_builder_template(), this excuses a page
+ * that really was built in the builder, because the theme defers to it on
+ * purpose. Used for the warning and for reclaiming the template up front.
+ *
+ * @return string
+ */
+function nation_builders_blocking_front_template() {
+	$template = nation_builders_front_page_builder_template();
+
+	if ( '' === $template ) {
+		return '';
+	}
+
+	$front_id = (int) get_option( 'page_on_front' );
 
 	// A builder template on a page that really was built in the builder is
 	// the owner's choice, and front-page.php defers to it. Only the empty

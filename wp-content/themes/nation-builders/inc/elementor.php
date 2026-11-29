@@ -522,3 +522,58 @@ function nation_builders_reclaim_front_page( $template ) {
 	return $own ? $own : $template;
 }
 add_filter( 'template_include', 'nation_builders_reclaim_front_page', 999 );
+
+/**
+ * Replace a builder's empty output on the front page with the theme's sections.
+ *
+ * The companion to nation_builders_reclaim_front_page(), for the case that
+ * cannot be caught beforehand. Whether a page draws anything is not knowable
+ * from the stored data: a widget belonging to a plugin that has since been
+ * deactivated stays in _elementor_data for ever and renders nothing, which is
+ * indistinguishable from an empty page until it has actually been rendered.
+ *
+ * So this judges the finished output. Every widget Elementor draws carries a
+ * data-widget_type attribute; if the content has none of those and no text
+ * either, there is nothing on the page, and the theme's sections go in rather
+ * than a blank space.
+ *
+ * @param string $content Post content, after the builder has had it.
+ * @return string
+ */
+function nation_builders_fill_blank_front_page( $content ) {
+	if ( is_admin() || ! is_front_page() || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+
+	// The editor must be able to work on an empty page.
+	if ( nation_builders_elementor_editing() ) {
+		return $content;
+	}
+
+	/*
+	 * Only when a builder owns the template; left to itself the theme renders
+	 * front-page.php and never reaches here. Deliberately the raw check, not
+	 * nation_builders_blocking_front_template(), which excuses a page whose
+	 * stored data claims widgets — that is precisely the case this is here
+	 * to catch, so it must not be excused before the output is seen.
+	 */
+	if ( ! function_exists( 'nation_builders_front_page_builder_template' )
+		|| '' === nation_builders_front_page_builder_template() ) {
+		return $content;
+	}
+
+	if ( false !== strpos( (string) $content, 'data-widget_type' ) ) {
+		return $content;
+	}
+
+	if ( '' !== trim( wp_strip_all_tags( (string) $content ) ) ) {
+		return $content;
+	}
+
+	ob_start();
+	nation_builders_render_sections();
+	$sections = ob_get_clean();
+
+	return $sections ? $sections : $content;
+}
+add_filter( 'the_content', 'nation_builders_fill_blank_front_page', 999 );

@@ -81,9 +81,18 @@ Since 1.4.0 the theme takes the front page back by itself in that case, so a
 blank home page should not survive an upgrade. The notice still appears,
 because the page is better off on the default template permanently.
 
-Note that "no builder content" includes a page holding only empty sections and
-columns — a very common leftover, and one that looks like content to
-Elementor. The theme looks for an actual widget before standing aside.
+"No builder content" is judged two ways, because the stored data cannot be
+trusted on its own:
+
+- a page holding only empty sections and columns has no widget in its data,
+  which the theme spots before rendering anything;
+- a page whose widgets belong to a plugin that has since been deactivated
+  still lists those widgets in its data for ever, yet draws nothing. That one
+  is only visible once it has been rendered, so the theme checks the finished
+  output as well and puts its sections in if nothing came out.
+
+Either way the result is the same: the home page shows the site rather than a
+gap.
 
 If you genuinely build the front page in Elementor, the theme steps aside and
 shows your page; that is supported and raises no warning.
