@@ -94,7 +94,48 @@ function nation_builders_elementor_has_content( $post_id = null ) {
 }
 
 /**
- * Whether an Elementor element tree contains any widget.
+ * Whether Elementor can actually draw this widget type.
+ *
+ * A page keeps the widgets of whatever built it. Deactivate that plugin, or
+ * change theme, and those widget types are gone: Elementor finds nothing
+ * registered under the name and renders an empty wrapper. The node is still
+ * in the data, so counting nodes says "there is content" about a page that
+ * displays nothing.
+ *
+ * Unknown to us means unknown to Elementor too, so when the widgets manager
+ * cannot be reached the answer is yes and the page is left alone — the
+ * cautious way round, since wrongly overruling the owner's page is worse
+ * than wrongly deferring to it.
+ *
+ * @param string $widget_type Elementor widget name.
+ * @return bool
+ */
+function nation_builders_elementor_widget_exists( $widget_type ) {
+	if ( '' === $widget_type ) {
+		return true;
+	}
+
+	if ( ! class_exists( '\Elementor\Plugin' )
+		|| ! isset( \Elementor\Plugin::$instance->widgets_manager ) ) {
+		return true;
+	}
+
+	$manager = \Elementor\Plugin::$instance->widgets_manager;
+
+	if ( ! method_exists( $manager, 'get_widget_types' ) ) {
+		return true;
+	}
+
+	return (bool) $manager->get_widget_types( $widget_type );
+}
+
+/**
+ * Whether an Elementor element tree contains a widget that can be drawn.
+ *
+ * Not merely a widget node: one Elementor still knows how to render. A page
+ * left behind by a previous theme or a removed plugin is full of nodes
+ * naming widget types that no longer exist, and deferring to it leaves the
+ * site with a header, a footer and nothing in between.
  *
  * @param array $elements Elements, as stored in _elementor_data.
  * @return bool
@@ -108,7 +149,13 @@ function nation_builders_elementor_tree_has_widget( $elements ) {
 		$type = isset( $element['elType'] ) ? $element['elType'] : '';
 
 		if ( 'widget' === $type || ! empty( $element['widgetType'] ) ) {
-			return true;
+			$name = isset( $element['widgetType'] ) ? (string) $element['widgetType'] : '';
+
+			if ( nation_builders_elementor_widget_exists( $name ) ) {
+				return true;
+			}
+
+			continue;
 		}
 
 		if ( ! empty( $element['elements'] )
@@ -526,11 +573,11 @@ add_filter( 'template_include', 'nation_builders_reclaim_front_page', 999 );
 /**
  * Replace a builder's empty output on the front page with the theme's sections.
  *
- * The companion to nation_builders_reclaim_front_page(), for the case that
- * cannot be caught beforehand. Whether a page draws anything is not knowable
- * from the stored data: a widget belonging to a plugin that has since been
- * deactivated stays in _elementor_data for ever and renders nothing, which is
- * indistinguishable from an empty page until it has actually been rendered.
+ * The last line of defence, behind the two checks that run before anything
+ * is drawn: that the data names a widget at all, and that Elementor still
+ * has that widget registered. Those catch the common leftovers, but neither
+ * can know whether a widget that does exist will put anything on the screen
+ * — one with no text set, or whose own conditions hide it, draws nothing.
  *
  * So this judges the finished output. Every widget Elementor draws carries a
  * data-widget_type attribute; if the content has none of those and no text

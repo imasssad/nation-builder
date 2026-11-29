@@ -86,10 +86,12 @@ trusted on its own:
 
 - a page holding only empty sections and columns has no widget in its data,
   which the theme spots before rendering anything;
-- a page whose widgets belong to a plugin that has since been deactivated
-  still lists those widgets in its data for ever, yet draws nothing. That one
-  is only visible once it has been rendered, so the theme checks the finished
-  output as well and puts its sections in if nothing came out.
+- a page whose widgets belong to a plugin or theme that has since gone still
+  lists those widgets in its data for ever. The theme asks Elementor whether
+  it even has that widget registered, and ignores the ones it does not;
+- and because a widget that does exist can still draw nothing — one with no
+  text set, say — the theme checks the finished output too, and puts its
+  sections in if nothing came out.
 
 Either way the result is the same: the home page shows the site rather than a
 gap.
