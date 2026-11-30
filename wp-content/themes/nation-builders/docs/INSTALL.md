@@ -203,15 +203,14 @@ Turn it off when the site goes live.
 
 ## The founder section
 
-"Meet Mr Newman" sits between *Our community* and *Our training*. The
-photograph, heading, role, pull quote and focal point are all under
+"Meet Newman Lewis" sits between *Our community* and *Our training*. The
+photograph, heading, role, biography, pull quote and focal point are all under
 **Customizer → Nation Builders content → Founder**, and the section is an
 Elementor widget too.
 
-**The biography is deliberately empty.** Nothing is claimed about him that
-has not been written by someone who knows — put one or more paragraphs in the
-Biography field, one per line, and they appear under the role. Until then the
-section shows the name, role, photograph and pull quote.
+The biography is one paragraph per line in the Biography field. Clearing it
+leaves the name, role, photograph and pull quote, which still reads as a
+finished section.
 
 To move the section, reorder the `get_template_part()` calls in
 `nation_builders_render_sections()` in `inc/template-tags.php`.

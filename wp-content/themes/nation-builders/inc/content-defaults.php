@@ -304,7 +304,7 @@ function nation_builders_default_faqs() {
  */
 function nation_builders_photo_alt_text() {
 	return array(
-		'founder' => 'Mr Newman, Founder and President of Nation Builders',
+		'founder' => 'Newman Lewis, Founder and President of Nation Builders, beside an open electrical panel',
 		'2124' => 'Person demonstrates a wheeled quadruped robot using a controller',
 		'2438' => 'Electrical instructor and trainee review installation layout inside a framed building',
 		'2446' => 'Trainee uses a measuring tool near wood framing to prepare electrical installation layout',
@@ -477,11 +477,11 @@ function nation_builders_defaults() {
 
 		// Founder.
 		'founder_eyebrow'       => 'Leadership',
-		'founder_heading'       => 'Meet Mr Newman',
-		'founder_role'          => 'Founder & President',
-		'founder_bio'           => '',
-		'founder_quote'         => 'Powering buildings. Building futures.',
-		'founder_image_position' => 'center 18%',
+		'founder_heading'       => 'Meet Newman Lewis',
+		'founder_role'          => 'Founder & President | Nation Builders',
+		'founder_bio'           => "Newman Lewis is a Philadelphia-based entrepreneur, licensed electrical contractor, skilled-trades educator and workforce development leader.\nWith a background in electrical construction, technical education and apprenticeship development, Mr. Lewis is committed to connecting professional contracting services with meaningful workforce opportunities.\nThrough Nation Builders, his vision is to deliver quality construction services while developing the next generation of skilled tradespeople through mentorship, hands-on experience and apprenticeship opportunities.\nHis mission extends beyond constructing and improving buildings. It is about building careers, strengthening families, revitalizing communities and developing America’s skilled workforce.",
+		'founder_quote'         => 'Building People. Building Communities. Building the Nation.',
+		'founder_image_position' => 'center center',
 
 		// Fieldwork.
 		'fieldwork_eyebrow'     => 'Our community at work',
