@@ -252,8 +252,11 @@ The converted front page was rendered in WordPress and compared with the source
 document at 1440px and 390px:
 
 - every section has identical top offset and height at both widths;
-- 12 of 13 sections are 100.00% pixel-identical at 1440px; the mission figure
-  differs by 97 pixels out of 1.5 million, from serving a responsive variant;
+- 11 of 13 sections are 100.00% pixel-identical at 1440px. The mission figure
+  differs by 97 pixels out of 1.5 million, from serving a responsive variant.
+  The hero differs on purpose: the two "Request Quote" buttons that sat over
+  the smaller mosaic photographs were removed at the client's request in
+  1.9.0, leaving the one on the main photograph;
 - the markup matches element for element (33 `h3`, 78 `li`, 16 `img`, 25
   `article`, 11 `section`, same ids and classes);
 - mode switching, service preselection, the `?service=` deep link, the photo

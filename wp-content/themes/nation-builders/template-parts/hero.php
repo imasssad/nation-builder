@@ -49,7 +49,6 @@ $nb_people = nation_builders_image_id( 'hero_people_image' );
 						);
 						?>
 						<span class="mosaic-label"><?php nation_builders_the_text( 'hero_lab_label' ); ?></span>
-						<?php nation_builders_quote_button( '', 'mosaic-quote' ); ?>
 					</div>
 				<?php endif; ?>
 
@@ -64,7 +63,6 @@ $nb_people = nation_builders_image_id( 'hero_people_image' );
 						);
 						?>
 						<span class="mosaic-label"><?php nation_builders_the_text( 'hero_people_label' ); ?></span>
-						<?php nation_builders_quote_button( '', 'mosaic-quote' ); ?>
 					</div>
 				<?php endif; ?>
 			</div>
