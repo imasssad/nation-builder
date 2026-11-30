@@ -27,44 +27,56 @@ in wp-admin.
    never overwrites content that already exists.
 4. Open **Appearance → Nation Builders** to see what is set up and what is not.
 
-## Connecting the contact form
+## The contact form
 
-Out of the box the contact section shows the original design's placeholder form:
-it builds a summary the visitor can copy or download, and **sends nothing**. That
-is what the source site did. To make it deliver:
+The theme handles the form itself — no plugin needed. On each submission it:
+
+1. **emails the inquiry** to the address under **Customizer → Nation Builders
+   content → Contact → Send inquiries to**. Left empty, it uses the site
+   administrator address from Settings → General. The reply-to is set to the
+   sender, so hitting Reply in your mail client answers the customer;
+2. **saves a copy** under **Inquiries** in the admin menu. Email is the part
+   that fails quietly, so nothing depends on it alone. The list shows whether
+   each one was emailed; "No — saved only" means the site could not send mail.
+
+The three modes still work: whichever button the visitor used — quote,
+apprenticeship interest or partnership — is recorded and named in the subject
+line.
+
+### If messages do not arrive
+
+That is almost always the host, not the form. Check **Inquiries** first: if
+submissions are listed there, the form is working and only the email is
+failing. WordPress sends through PHP mail by default, which many hosts block
+or which lands in spam. Installing an SMTP plugin and pointing it at a real
+mailbox fixes it.
+
+### Spam
+
+Three quiet checks, no puzzle for the customer: a field no visitor can see,
+a minimum time between the page loading and the form being sent, and a limit
+of five submissions an hour from one address. The address itself is never
+stored — only a hash of it, which expires after an hour.
+
+## Using Contact Form 7 instead
+
+Only if you would rather the plugin owned the form. **Appearance → Nation
+Builders** generates the exact form and mail templates for this site, with
+the service list taken from the Service posts:
 
 1. Install and activate **Contact Form 7**.
-2. Go to **Appearance → Nation Builders**. It generates the exact form template
-   for this site, with the service list taken from the Service posts.
-3. **Contact → Add New**. Replace the Form tab with the generated template, and
-   the Mail tab's message body with the generated mail template. Set the Mail
-   tab's additional header to `Reply-To: [email]`.
-4. Copy the form's shortcode into **Customizer → Nation Builders content →
+2. **Contact → Add New**, and replace the Form tab with the generated
+   template and the Mail tab's message body with the generated mail template.
+   Set the Mail tab's additional header to `Reply-To: [email]`.
+3. Paste the form's shortcode into **Customizer → Nation Builders content →
    Contact → Form shortcode**.
 
-The contact section then renders that form, and the three-mode behaviour
-(quote / apprenticeship / partnership) keeps working: the theme's script finds
-the plugin's fields by id and reshapes them.
-
-Regenerate the Form tab from that screen after adding, removing or renaming a
-Service or a Pathway — Contact Form 7 keeps whatever was last pasted into it.
-
-Two details in the generated template matter, so keep them if you edit it:
-
-- `[textarea details 40x2 …]` — Contact Form 7 defaults to ten rows, which makes
-  the field three times too tall for this layout.
-- the `id:` options (`inquiry-type`, `details`, `inquiry-mode`) and the
-  `location-title` / `type-title` / `detail-title` spans — the mode switching
-  targets those.
-
-If your Contact Form 7 version has no `[hidden]` tag, drop that line; the email
-then reports the chosen option without naming the inquiry type.
-
-WPForms or another plugin also works: give its fields the same ids and paste its
-shortcode into the same Customizer field.
-
-Form delivery depends on the site being able to send email. If messages do not
-arrive, install an SMTP plugin.
+The contact section then renders that form instead, and the mode switching
+keeps working against it. Two details in the generated template matter, so
+keep them if you edit it: the `40x2` size on the textarea, because Contact
+Form 7 defaults to ten rows, and the `id:` options, which the mode switching
+targets. Note that Contact Form 7 stores nothing by default — add Flamingo if
+you want a record.
 
 ## Troubleshooting
 

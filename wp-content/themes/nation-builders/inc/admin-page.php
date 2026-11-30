@@ -137,15 +137,35 @@ function nation_builders_render_admin_page() {
 							<strong style="color:#b32d2e"><?php esc_html_e( 'Shortcode set but its plugin is not active', 'nation-builders' ); ?></strong>
 							— <code><?php echo esc_html( $shortcode ); ?></code>
 						<?php else : ?>
-							<strong style="color:#b32d2e"><?php esc_html_e( 'Not connected', 'nation-builders' ); ?></strong>
-							— <?php esc_html_e( 'the placeholder form is being shown, which sends nothing.', 'nation-builders' ); ?>
+							<strong style="color:#1a7f37"><?php esc_html_e( 'Handled by the theme', 'nation-builders' ); ?></strong>
+							—
+							<?php
+							printf(
+								/* translators: %s: email address. */
+								esc_html__( 'inquiries are emailed to %s and saved under Inquiries.', 'nation-builders' ),
+								'<strong>' . esc_html( nation_builders_inquiry_recipient() ) . '</strong>'
+							);
+							?>
 						<?php endif; ?>
 					</td>
 				</tr>
 			</tbody>
 		</table>
 
-		<h2><?php esc_html_e( 'Connecting the contact form', 'nation-builders' ); ?></h2>
+		<h2><?php esc_html_e( 'The contact form', 'nation-builders' ); ?></h2>
+
+		<p style="max-width:860px">
+			<?php
+			printf(
+				/* translators: 1: recipient address, 2: Customizer link. */
+				esc_html__( 'The theme handles the form itself: every inquiry is emailed to %1$s and saved under Inquiries, so nothing is lost if mail fails. %2$s. If messages do not arrive, the site cannot send mail — install an SMTP plugin.', 'nation-builders' ),
+				'<strong>' . esc_html( nation_builders_inquiry_recipient() ) . '</strong>',
+				'<a href="' . esc_url( admin_url( 'customize.php?autofocus[section]=nb_contact' ) ) . '">' . esc_html__( 'Change the address in the Customizer', 'nation-builders' ) . '</a>'
+			);
+			?>
+		</p>
+
+		<h2><?php esc_html_e( 'Using Contact Form 7 instead', 'nation-builders' ); ?></h2>
 
 		<?php if ( ! $cf7_active ) : ?>
 			<div class="notice notice-warning inline">

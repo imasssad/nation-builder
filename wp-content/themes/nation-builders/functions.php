@@ -21,6 +21,7 @@ require_once get_template_directory() . '/inc/post-types.php';
 require_once get_template_directory() . '/inc/template-tags.php';
 require_once get_template_directory() . '/inc/nav-walker.php';
 require_once get_template_directory() . '/inc/inquiry-form.php';
+require_once get_template_directory() . '/inc/inquiry-handler.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/schema.php';
 require_once get_template_directory() . '/inc/elementor.php';
@@ -130,15 +131,6 @@ function nation_builders_enqueue() {
 		)
 	);
 
-	if ( ! nation_builders_using_plugin_form() ) {
-		wp_enqueue_script(
-			'nation-builders-inquiry-fallback',
-			get_template_directory_uri() . '/assets/js/inquiry-fallback.js',
-			array( 'nation-builders-inquiry' ),
-			NATION_BUILDERS_VERSION,
-			true
-		);
-	}
 }
 add_action( 'wp_enqueue_scripts', 'nation_builders_enqueue' );
 

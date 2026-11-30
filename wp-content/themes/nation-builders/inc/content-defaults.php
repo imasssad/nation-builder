@@ -542,6 +542,9 @@ function nation_builders_defaults() {
 		'contact_heading'       => 'Request an electrical project estimate in Philadelphia',
 		'contact_sub'           => 'Tell us about your home or commercial building, the electrical work you need and your project timeline. We can discuss the scope, electrical service requirements and next steps for your estimate.',
 		'contact_note'          => '<strong>Service focus:</strong> Philadelphia and surrounding communities (proposed).<br />Project availability, service coverage and apprenticeship intake are subject to confirmation.',
+		'contact_email'         => '',
+		'contact_success'       => 'Thank you — your inquiry has been sent. We will reply to the email address you gave us.',
+		'contact_fine'          => 'We will only use these details to answer your inquiry. Please do not include sensitive personal information.',
 		'contact_form_shortcode' => '',
 
 		// Footer.

@@ -162,9 +162,10 @@ function nation_builders_render_inquiry_form() {
 
 		if ( '' === $configured ) {
 			printf(
-				/* translators: %s: link to the theme's setup screen. */
-				esc_html__( 'No contact form is connected, so the placeholder form below is shown. It prepares a summary for the visitor to copy and sends nothing. %s to set one up.', 'nation-builders' ),
-				'<a href="' . esc_url( admin_url( 'themes.php?page=nation-builders' ) ) . '">' . esc_html__( 'Open the setup guide', 'nation-builders' ) . '</a>'
+				/* translators: 1: recipient address, 2: link to the Customizer. */
+				esc_html__( 'The theme\'s own form is in use. It emails each inquiry to %1$s and saves a copy under Inquiries, so nothing is lost if mail fails. %2$s', 'nation-builders' ),
+				'<strong>' . esc_html( nation_builders_inquiry_recipient() ) . '</strong>',
+				'<a href="' . esc_url( admin_url( 'customize.php?autofocus[section]=nb_contact' ) ) . '">' . esc_html__( 'Change the address', 'nation-builders' ) . '</a>'
 			);
 		} else {
 			printf(
@@ -177,7 +178,7 @@ function nation_builders_render_inquiry_form() {
 		echo '</div>';
 	}
 
-	nation_builders_render_fallback_form();
+	nation_builders_render_native_form();
 }
 
 /**
@@ -204,13 +205,34 @@ function nation_builders_cf7_disable_autop( $enabled, $options = array() ) {
 add_filter( 'wpcf7_autop_or_not', 'nation_builders_cf7_disable_autop', 10, 2 );
 
 /**
- * The source site's original form, used until a plugin form is connected.
+ * The theme's own inquiry form, which emails and stores the submission.
+ *
+ * A plain POST to admin-post.php: it works without JavaScript, and a POST is
+ * never answered from a page cache. The mode switching on top of it is the
+ * same script the plugin form uses.
  */
-function nation_builders_render_fallback_form() {
-	$modes = nation_builders_inquiry_modes();
+function nation_builders_render_native_form() {
+	$modes  = nation_builders_inquiry_modes();
+	$notice = nation_builders_inquiry_notice();
 	?>
-	<noscript><p class="fine"><?php esc_html_e( 'Enable JavaScript to use the inquiry form and enlarge photographs.', 'nation-builders' ); ?></p></noscript>
-	<form id="inquiry" aria-labelledby="inquiry-heading">
+	<?php if ( $notice ) : ?>
+		<p class="inquiry-notice inquiry-notice--<?php echo esc_attr( $notice['tone'] ); ?>" role="status">
+			<?php echo esc_html( $notice['text'] ); ?>
+		</p>
+	<?php endif; ?>
+
+	<form id="inquiry" aria-labelledby="inquiry-heading" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<input type="hidden" name="action" value="<?php echo esc_attr( NATION_BUILDERS_INQUIRY_ACTION ); ?>" />
+		<?php wp_nonce_field( NATION_BUILDERS_INQUIRY_ACTION, 'nb_nonce' ); ?>
+		<input type="hidden" name="nb_t" value="<?php echo esc_attr( (string) time() ); ?>" />
+
+		<?php /* Seen by robots filling in every field, never by a visitor. */ ?>
+		<div class="nb-hp" aria-hidden="true">
+			<label><?php esc_html_e( 'Leave this field empty', 'nation-builders' ); ?>
+				<input type="text" name="nb_website" tabindex="-1" autocomplete="off" />
+			</label>
+		</div>
+
 		<div class="formgrid" id="form-fields">
 			<label class="field">
 				<?php esc_html_e( 'Full name *', 'nation-builders' ); ?>
@@ -242,19 +264,15 @@ function nation_builders_render_fallback_form() {
 				<textarea id="details" name="details" placeholder="<?php echo esc_attr( $modes['quote']['placeholder'] ); ?>"></textarea>
 			</label>
 		</div>
+
 		<input type="hidden" id="inquiry-mode" name="inquiry-mode" value="quote" />
+
 		<div class="formbuttons">
-			<button class="btn primary" type="submit"><?php esc_html_e( 'Prepare inquiry', 'nation-builders' ); ?> <span class="arrow">&rsaquo;</span></button>
+			<button class="btn primary" type="submit"><?php esc_html_e( 'Send inquiry', 'nation-builders' ); ?> <span class="arrow">&rsaquo;</span></button>
 		</div>
-		<p class="fine"><?php esc_html_e( 'This form prepares a local inquiry summary. It does not send or store your information. A contact email or form service will be connected before public launch.', 'nation-builders' ); ?></p>
+
+		<p class="fine"><?php nation_builders_the_text( 'contact_fine' ); ?></p>
 	</form>
-	<div class="result" id="result" hidden>
-		<pre id="inquiry-output"></pre>
-		<div class="formbuttons">
-			<button class="btn darkbtn" id="copy" type="button"><?php esc_html_e( 'Copy inquiry', 'nation-builders' ); ?></button>
-			<button class="btn outline" id="download" type="button"><?php esc_html_e( 'Save as text', 'nation-builders' ); ?></button>
-		</div>
-	</div>
 	<?php
 }
 

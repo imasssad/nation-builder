@@ -3,7 +3,7 @@ Theme Name: Nation Builders
 Theme URI: https://example.com/nation-builders
 Author: Nation Builders
 Description: A one-page theme for Nation Builders, a Philadelphia residential and commercial electrical contractor with community-focused wireman apprenticeship pathways. Converted from the hand-built static site; the service grid, photo cards, apprenticeship pathways and FAQs are editable in wp-admin.
-Version: 1.9.0
+Version: 1.10.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -207,3 +207,11 @@ body{font-family:Arial,Helvetica,sans-serif}header{background:var(--navy)}.nav{m
   .founder-photo{max-width:420px}
   .founder-quote{font-size:17px}
 }
+
+/* --- Inquiry form: result messages and the robot trap ------------------ */
+.inquiry-notice{margin:0 0 16px;padding:12px 14px;border-radius:6px;font-size:14px;font-weight:700;border:1px solid}
+.inquiry-notice--good{background:#eef5f0;border-color:#b9cfbf;color:#245c38}
+.inquiry-notice--bad{background:#fbf2f1;border-color:#e0b4af;color:#8c241c}
+/* Not display:none — some robots skip hidden fields, and a real visitor
+   must never reach it either, so it is taken out of the layout instead. */
+.nb-hp{position:absolute!important;left:-9999px!important;top:auto;width:1px;height:1px;overflow:hidden}

@@ -289,9 +289,22 @@ function nation_builders_customizer_schema() {
 					'label' => __( 'Service note', 'nation-builders' ),
 					'type'  => 'html',
 				),
+				'contact_email'          => array(
+					'label' => __( 'Send inquiries to', 'nation-builders' ),
+					'help'  => __( 'The address every inquiry is emailed to. Leave empty to use the site administrator address under Settings → General.', 'nation-builders' ),
+				),
+				'contact_success'        => array(
+					'label' => __( 'Thank-you message', 'nation-builders' ),
+					'type'  => 'textarea',
+					'help'  => __( 'Shown above the form after a successful send.', 'nation-builders' ),
+				),
+				'contact_fine'           => array(
+					'label' => __( 'Fine print under the form', 'nation-builders' ),
+					'type'  => 'textarea',
+				),
 				'contact_form_shortcode' => array(
 					'label' => __( 'Form shortcode', 'nation-builders' ),
-					'help'  => __( 'The shortcode of the Contact Form 7 or WPForms form to render, e.g. [contact-form-7 id="42"]. Leave empty to show the built-in placeholder form.', 'nation-builders' ),
+					'help'  => __( 'Only needed to replace the theme\'s own form with Contact Form 7 or WPForms, e.g. [contact-form-7 id="42"]. Leave empty and the theme handles the form itself.', 'nation-builders' ),
 				),
 			),
 		),
