@@ -131,6 +131,32 @@ function nation_builders_customizer_schema() {
 				),
 			),
 		),
+		'nb_founder'      => array(
+			'title'       => __( 'Founder', 'nation-builders' ),
+			'description' => __( 'Leave the biography empty and the section shows the name, role and photograph alone.', 'nation-builders' ),
+			'fields'      => array(
+				'founder_eyebrow'        => array( 'label' => __( 'Eyebrow', 'nation-builders' ) ),
+				'founder_heading'        => array( 'label' => __( 'Heading', 'nation-builders' ) ),
+				'founder_role'           => array( 'label' => __( 'Role', 'nation-builders' ) ),
+				'founder_image'          => array(
+					'label' => __( 'Photograph', 'nation-builders' ),
+					'type'  => 'image',
+				),
+				'founder_image_position' => array(
+					'label' => __( 'Photograph focal point', 'nation-builders' ),
+					'help'  => __( 'A CSS object-position value, e.g. "center 20%". Lower the percentage to show more of the top of the picture.', 'nation-builders' ),
+				),
+				'founder_bio'            => array(
+					'label' => __( 'Biography', 'nation-builders' ),
+					'type'  => 'textarea',
+					'help'  => __( 'One paragraph per line. Empty by default, so nothing is claimed that has not been written here.', 'nation-builders' ),
+				),
+				'founder_quote'          => array(
+					'label' => __( 'Pull quote', 'nation-builders' ),
+					'help'  => __( 'The highlighted line beside the photograph. Clear it to hide it.', 'nation-builders' ),
+				),
+			),
+		),
 		'nb_fieldwork'    => array(
 			'title'  => __( 'Our training', 'nation-builders' ),
 			'fields' => array(

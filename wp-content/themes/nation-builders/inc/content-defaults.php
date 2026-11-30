@@ -304,6 +304,7 @@ function nation_builders_default_faqs() {
  */
 function nation_builders_photo_alt_text() {
 	return array(
+		'founder' => 'Mr Newman, Founder and President of Nation Builders',
 		'2124' => 'Person demonstrates a wheeled quadruped robot using a controller',
 		'2438' => 'Electrical instructor and trainee review installation layout inside a framed building',
 		'2446' => 'Trainee uses a measuring tool near wood framing to prepare electrical installation layout',
@@ -473,6 +474,14 @@ function nation_builders_defaults() {
 		'principle_two_body'    => 'Extensive classroom and hands-on instruction, proprietary training technologies and supervised electrical project experience.',
 		'principle_three_title' => 'Build community wealth',
 		'principle_three_body'  => 'Help local talent gain marketable skills and pursue long-term careers in the electrical industry.',
+
+		// Founder.
+		'founder_eyebrow'       => 'Leadership',
+		'founder_heading'       => 'Meet Mr Newman',
+		'founder_role'          => 'Founder & President',
+		'founder_bio'           => '',
+		'founder_quote'         => 'Powering buildings. Building futures.',
+		'founder_image_position' => 'center 18%',
 
 		// Fieldwork.
 		'fieldwork_eyebrow'     => 'Our community at work',

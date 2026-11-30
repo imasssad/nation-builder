@@ -241,6 +241,7 @@ function nation_builders_render_sections() {
 		get_template_part( 'template-parts/hero' );
 		get_template_part( 'template-parts/strip' );
 		get_template_part( 'template-parts/mission' );
+		get_template_part( 'template-parts/founder' );
 		get_template_part( 'template-parts/fieldwork' );
 		get_template_part( 'template-parts/services' );
 		get_template_part( 'template-parts/sectors' );

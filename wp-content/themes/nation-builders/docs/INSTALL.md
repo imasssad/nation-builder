@@ -135,6 +135,7 @@ That is the built-in placeholder until Contact Form 7 is connected. See
 | Training and technology photo grids | **Photo Cards** — featured image, excerpt, section, focal point |
 | Apprenticeship pathways | **Pathways** — track label, intro, bullet list, progression |
 | Project questions | **FAQs** — title is the question, content is the answer |
+| Founder section | **Customizer → Nation Builders content → Founder** |
 | Headings, intros, hero and mission photographs, fine print, footer | **Customizer → Nation Builders content** |
 | Header and footer links | **Appearance → Menus** |
 | Front page title and description, schema.org data | **Customizer → Nation Builders content → Search engines** |
@@ -199,6 +200,21 @@ that one: it sends an `X-Robots-Tag` header as well as the meta tag, so
 photographs, feeds and REST responses are covered too, not just the pages.
 
 Turn it off when the site goes live.
+
+## The founder section
+
+"Meet Mr Newman" sits between *Our community* and *Our training*. The
+photograph, heading, role, pull quote and focal point are all under
+**Customizer → Nation Builders content → Founder**, and the section is an
+Elementor widget too.
+
+**The biography is deliberately empty.** Nothing is claimed about him that
+has not been written by someone who knows — put one or more paragraphs in the
+Biography field, one per line, and they appear under the role. Until then the
+section shows the name, role, photograph and pull quote.
+
+To move the section, reorder the `get_template_part()` calls in
+`nation_builders_render_sections()` in `inc/template-tags.php`.
 
 ## Notes
 

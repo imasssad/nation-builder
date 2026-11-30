@@ -3,7 +3,7 @@ Theme Name: Nation Builders
 Theme URI: https://example.com/nation-builders
 Author: Nation Builders
 Description: A one-page theme for Nation Builders, a Philadelphia residential and commercial electrical contractor with community-focused wireman apprenticeship pathways. Converted from the hand-built static site; the service grid, photo cards, apprenticeship pathways and FAQs are editable in wp-admin.
-Version: 1.6.0
+Version: 1.7.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -188,3 +188,22 @@ body{font-family:Arial,Helvetica,sans-serif}header{background:var(--navy)}.nav{m
 /* A page whose layout comes from a page builder: no reading column, no
    padding of ours, so the builder's own sections can run edge to edge. */
 .nb-builder-page{display:block}
+
+/* --- Meet the founder -------------------------------------------------
+   Built from the same pieces as the rest of the page: the eyebrow, the
+   .sub paragraph and the card radius all come from section 1. */
+.founder-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:48px;align-items:center}
+.founder-photo{margin:0;border-radius:var(--radius);overflow:hidden;background:var(--line);position:relative}
+.founder-photo .photo-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+/* height:auto is required: section 1 pins .photo-open img to a fixed height
+   for the card grids, and an explicit height defeats aspect-ratio. */
+.founder-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.founder-photo .photo-zoom{position:absolute;top:12px;right:12px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(16,30,43,.78);color:#fff;font-size:15px}
+.founder-role{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:#a35a13;margin:-6px 0 18px}
+.founder-text h2{margin-bottom:10px}
+.founder-quote{margin:22px 0 0;padding-left:18px;border-left:3px solid var(--orange);font-size:19px;font-weight:700;color:var(--ink)}
+@media(max-width:850px){
+  .founder-grid{grid-template-columns:1fr;gap:26px}
+  .founder-photo{max-width:420px}
+  .founder-quote{font-size:17px}
+}

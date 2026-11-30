@@ -284,6 +284,12 @@ function nation_builders_elementor_sections() {
 			'fields' => array( 'mission_eyebrow', 'mission_heading', 'mission_heading_accent', 'mission_sub', 'mission_body', 'mission_figure_caption', 'team_eyebrow', 'team_heading', 'team_description', 'principles_heading', 'principle_one_title', 'principle_one_body', 'principle_two_title', 'principle_two_body', 'principle_three_title', 'principle_three_body' ),
 			'images' => array( 'mission_image' ),
 		),
+		'founder'         => array(
+			'label'  => __( 'Meet the founder', 'nation-builders' ),
+			'icon'   => 'eicon-person',
+			'fields' => array( 'founder_eyebrow', 'founder_heading', 'founder_role', 'founder_bio', 'founder_quote', 'founder_image_position' ),
+			'images' => array( 'founder_image' ),
+		),
 		'fieldwork'       => array(
 			'label'  => __( 'Our training (photo grid)', 'nation-builders' ),
 			'icon'   => 'eicon-gallery-grid',

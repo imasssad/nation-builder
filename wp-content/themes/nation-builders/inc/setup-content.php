@@ -17,7 +17,7 @@
 defined( 'ABSPATH' ) || exit;
 
 const NATION_BUILDERS_SEED_OPTION = 'nation_builders_seeded';
-const NATION_BUILDERS_SEED_VERSION = '1';
+const NATION_BUILDERS_SEED_VERSION = '2';
 
 /**
  * Run the first-run setup.
@@ -304,6 +304,7 @@ function nation_builders_seed_hero_images( $attachments ) {
 		'nb_hero_lab_image'    => '9185',
 		'nb_hero_people_image' => '6730',
 		'nb_mission_image'     => '9180',
+		'nb_founder_image'     => 'founder',
 	);
 
 	foreach ( $map as $mod => $key ) {
