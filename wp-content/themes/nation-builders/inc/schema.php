@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * Print the JSON-LD in the document head of the front page.
  */
 function nation_builders_print_schema() {
-	if ( ! is_front_page() || ! nation_builders_text( 'schema_enabled' ) ) {
+	if ( ! is_front_page() || ! nation_builders_enabled( 'schema_enabled' ) ) {
 		return;
 	}
 

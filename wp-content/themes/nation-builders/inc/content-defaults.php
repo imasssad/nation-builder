@@ -543,6 +543,9 @@ function nation_builders_defaults() {
 		'contact_sub'           => 'Tell us about your home or commercial building, the electrical work you need and your project timeline. We can discuss the scope, electrical service requirements and next steps for your estimate.',
 		'contact_note'          => '<strong>Service focus:</strong> Philadelphia and surrounding communities (proposed).<br />Project availability, service coverage and apprenticeship intake are subject to confirmation.',
 		'contact_email'         => '',
+		'contact_autoreply'     => '1',
+		'contact_autoreply_subject' => 'We have received your inquiry — {brand}',
+		'contact_autoreply_body' => "Hi {name},\n\nThank you for contacting {brand}. We have received your inquiry about {type} and will be in touch shortly.\n\nFor your records, this is what you sent us:\n\n{details}\n\n—\n{brand}\nPowering buildings. Building futures.",
 		'contact_success'       => 'Thank you — your inquiry has been sent. We will reply to the email address you gave us.',
 		'contact_fine'          => 'We will only use these details to answer your inquiry. Please do not include sensitive personal information.',
 		'contact_form_shortcode' => '',
@@ -636,6 +639,23 @@ function nation_builders_text( $key ) {
 	$value = get_theme_mod( 'nb_' . $key, nation_builders_default( $key ) );
 
 	return ( '' === $value || null === $value ) ? nation_builders_default( $key ) : $value;
+}
+
+/**
+ * Read a checkbox setting.
+ *
+ * nation_builders_text() treats an empty value as "fall back to the shipped
+ * copy", which is what a blank heading should do but the opposite of what an
+ * unticked box means. Reading a checkbox through it would make the box
+ * impossible to untick, so booleans come through here instead.
+ *
+ * @param string $key Field key without the nb_ prefix.
+ * @return bool
+ */
+function nation_builders_enabled( $key ) {
+	$value = get_theme_mod( 'nb_' . $key, nation_builders_default( $key ) );
+
+	return ! ( '' === $value || null === $value || '0' === $value || false === $value );
 }
 
 /**

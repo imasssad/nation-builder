@@ -37,7 +37,18 @@ The theme handles the form itself — no plugin needed. On each submission it:
    sender, so hitting Reply in your mail client answers the customer;
 2. **saves a copy** under **Inquiries** in the admin menu. Email is the part
    that fails quietly, so nothing depends on it alone. The list shows whether
-   each one was emailed; "No — saved only" means the site could not send mail.
+   each one was emailed; "No — saved only" means the site could not send mail;
+3. **emails the sender a confirmation**, so they know it arrived. Replies to
+   it come back to you, not to a dead address. Switch it off, or reword it,
+   under Contact in the Customizer. Each inquiry's own screen records whether
+   that confirmation sent.
+
+### Tracing a submission
+
+**Inquiries** in the admin menu lists every one, newest first, with the
+sender's email, phone, what they chose and whether it was emailed. Opening one
+shows every field they filled in, plus whether the confirmation reached them.
+Nothing is ever only in an email.
 
 The three modes still work: whichever button the visitor used — quote,
 apprenticeship interest or partnership — is recorded and named in the subject

@@ -293,6 +293,20 @@ function nation_builders_customizer_schema() {
 					'label' => __( 'Send inquiries to', 'nation-builders' ),
 					'help'  => __( 'The address every inquiry is emailed to. Leave empty to use the site administrator address under Settings → General.', 'nation-builders' ),
 				),
+				'contact_autoreply'      => array(
+					'label' => __( 'Email the sender a confirmation', 'nation-builders' ),
+					'type'  => 'checkbox',
+					'help'  => __( 'An acknowledgement to the person who filled the form, separate from the copy sent to you. Replies to it come back to you.', 'nation-builders' ),
+				),
+				'contact_autoreply_subject' => array(
+					'label' => __( 'Confirmation subject', 'nation-builders' ),
+					'help'  => __( 'You can use {brand}, {name} and {type}.', 'nation-builders' ),
+				),
+				'contact_autoreply_body' => array(
+					'label' => __( 'Confirmation message', 'nation-builders' ),
+					'type'  => 'textarea',
+					'help'  => __( 'You can use {name}, {brand}, {type} and {details}, which is replaced by what they wrote.', 'nation-builders' ),
+				),
 				'contact_success'        => array(
 					'label' => __( 'Thank-you message', 'nation-builders' ),
 					'type'  => 'textarea',

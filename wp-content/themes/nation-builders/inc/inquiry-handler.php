@@ -151,11 +151,13 @@ function nation_builders_handle_inquiry() {
 	);
 	$label  = isset( $labels[ $mode ] ) ? $labels[ $mode ] : $labels['quote'];
 
-	$post_id = nation_builders_store_inquiry( $values, $mode, $label );
-	$mailed  = nation_builders_mail_inquiry( $values, $mode, $label );
+	$post_id   = nation_builders_store_inquiry( $values, $mode, $label );
+	$mailed    = nation_builders_mail_inquiry( $values, $mode, $label );
+	$confirmed = nation_builders_confirm_inquiry( $values, $mode, $label );
 
 	if ( $post_id && ! is_wp_error( $post_id ) ) {
 		update_post_meta( $post_id, '_nb_mailed', $mailed ? '1' : '0' );
+		update_post_meta( $post_id, '_nb_confirmed', $confirmed );
 	}
 
 	wp_safe_redirect(
@@ -275,6 +277,65 @@ function nation_builders_mail_inquiry( $values, $mode, $label ) {
 }
 
 /**
+ * Acknowledge the inquiry to the person who sent it.
+ *
+ * Separate from the notification to the business, and deliberately
+ * best-effort: if this fails the submission is still stored and the business
+ * is still told. A customer never loses an inquiry because their own
+ * acknowledgement bounced.
+ *
+ * @param array  $values Field values.
+ * @param string $mode   Inquiry mode.
+ * @param string $label  Human label for the mode.
+ * @return string '1' sent, '0' failed, 'off' switched off.
+ */
+function nation_builders_confirm_inquiry( $values, $mode, $label ) {
+	if ( ! nation_builders_enabled( 'contact_autoreply' ) ) {
+		return 'off';
+	}
+
+	if ( ! is_email( $values['email'] ) ) {
+		return '0';
+	}
+
+	/*
+	 * The site title, not the wordmark: the wordmark is set in capitals
+	 * because that is how the logo is drawn, and "Thank you for contacting
+	 * NATION BUILDERS" reads as shouting in an email.
+	 */
+	$brand = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+
+	if ( '' === trim( $brand ) ) {
+		$brand = wp_strip_all_tags( nation_builders_text( 'brand_name' ) );
+	}
+
+	$none = __( 'Not provided', 'nation-builders' );
+
+	$replacements = array(
+		'{name}'    => $values['name'],
+		'{type}'    => $values['type'],
+		'{details}' => '' !== $values['details'] ? $values['details'] : $none,
+		'{brand}'   => $brand,
+		'{label}'   => $label,
+	);
+
+	$subject = strtr( (string) nation_builders_text( 'contact_autoreply_subject' ), $replacements );
+	$body    = strtr( (string) nation_builders_text( 'contact_autoreply_body' ), $replacements );
+
+	$host = wp_parse_url( home_url(), PHP_URL_HOST );
+	$host = $host ? preg_replace( '/^www\./', '', $host ) : 'localhost';
+
+	$headers = array(
+		'Content-Type: text/plain; charset=UTF-8',
+		sprintf( 'From: %s <wordpress@%s>', wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $host ),
+		// Replies to the acknowledgement reach the business, not a dead address.
+		sprintf( 'Reply-To: %s', nation_builders_inquiry_recipient() ),
+	);
+
+	return wp_mail( $values['email'], $subject, $body, $headers ) ? '1' : '0';
+}
+
+/**
  * The message to show after a submission, if any.
  *
  * @return array{tone:string,text:string}|null
@@ -374,6 +435,19 @@ function nation_builders_inquiry_meta_box() {
 		__( 'Inquiry', 'nation-builders' ),
 		static function ( $post ) {
 			echo '<table class="form-table" role="presentation"><tbody>';
+
+			$states = array(
+				'1'   => __( 'Sent', 'nation-builders' ),
+				'0'   => __( 'Failed — the site could not send it', 'nation-builders' ),
+				'off' => __( 'Switched off', 'nation-builders' ),
+			);
+			$state  = (string) get_post_meta( $post->ID, '_nb_confirmed', true );
+
+			printf(
+				'<tr><th scope="row">%s</th><td>%s</td></tr>',
+				esc_html__( 'Acknowledgement to sender', 'nation-builders' ),
+				esc_html( isset( $states[ $state ] ) ? $states[ $state ] : __( 'Not recorded', 'nation-builders' ) )
+			);
 
 			foreach ( nation_builders_inquiry_fields() as $key => $label ) {
 				$value = (string) get_post_meta( $post->ID, '_nb_' . $key, true );
