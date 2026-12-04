@@ -108,6 +108,48 @@ function nation_builders_all_inquiry_options() {
 }
 
 /**
+ * Which mode an option belongs to.
+ *
+ * The three option lists share no entry, so the choice alone identifies the
+ * inquiry: a reader who picked "Government / public agency" wanted the
+ * partnership form whatever the hidden field says they were on.
+ *
+ * @param string $option The chosen option.
+ * @return string Mode slug, or '' when the option belongs to none.
+ */
+function nation_builders_mode_for_option( $option ) {
+	foreach ( nation_builders_inquiry_modes() as $slug => $config ) {
+		if ( in_array( $option, $config['options'], true ) ) {
+			return $slug;
+		}
+	}
+
+	return '';
+}
+
+/**
+ * The options grouped by mode, for the select a visitor sees before the
+ * script has narrowed it.
+ *
+ * @return array<string,string[]> Group label => options.
+ */
+function nation_builders_grouped_options() {
+	$groups = array();
+	$titles = array(
+		'quote'      => __( 'Electrical work', 'nation-builders' ),
+		'apprentice' => __( 'Apprenticeship pathways', 'nation-builders' ),
+		'partner'    => __( 'Partnership', 'nation-builders' ),
+	);
+
+	foreach ( nation_builders_inquiry_modes() as $slug => $config ) {
+		$label            = isset( $titles[ $slug ] ) ? $titles[ $slug ] : $slug;
+		$groups[ $label ] = $config['options'];
+	}
+
+	return $groups;
+}
+
+/**
  * The configured form shortcode, or '' when none is set or usable.
  *
  * @return string
@@ -254,8 +296,13 @@ function nation_builders_render_native_form() {
 				<span id="type-title"><?php echo esc_html( $modes['quote']['title'] ); ?></span>
 				<select id="inquiry-type" name="type" required>
 					<option value=""><?php esc_html_e( 'Select an option', 'nation-builders' ); ?></option>
-					<?php foreach ( nation_builders_all_inquiry_options() as $option ) : ?>
-						<option value="<?php echo esc_attr( $option ); ?>"><?php echo esc_html( $option ); ?></option>
+					<?php /* Grouped, because before the script narrows this list -- or if it never runs -- the visitor sees all three paths at once. */ ?>
+					<?php foreach ( nation_builders_grouped_options() as $nb_group => $nb_options ) : ?>
+						<optgroup label="<?php echo esc_attr( $nb_group ); ?>">
+							<?php foreach ( $nb_options as $option ) : ?>
+								<option value="<?php echo esc_attr( $option ); ?>"><?php echo esc_html( $option ); ?></option>
+							<?php endforeach; ?>
+						</optgroup>
 					<?php endforeach; ?>
 				</select>
 			</label>

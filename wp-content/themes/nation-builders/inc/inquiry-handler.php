@@ -135,6 +135,19 @@ function nation_builders_handle_inquiry() {
 		$mode = 'quote';
 	}
 
+	/*
+	 * The hidden field only changes when the visitor arrives through one of
+	 * the mode buttons and the script has run. Someone who scrolls to the
+	 * form and picks a partnership option straight from the list would
+	 * otherwise be filed as a project estimate. The choice itself is the
+	 * better evidence — the three lists share no entry — so it wins.
+	 */
+	$implied = nation_builders_mode_for_option( $type );
+
+	if ( '' !== $implied ) {
+		$mode = $implied;
+	}
+
 	$values = array(
 		'name'     => $name,
 		'email'    => $email,
